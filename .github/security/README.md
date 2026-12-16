@@ -3,7 +3,7 @@
 Core CI calls `security-sast.yml` before lint. Lint runs even when the security
 job fails or is cancelled, and explicitly rejects every result except success.
 This keeps a failed audit from becoming a skipped lint check. Repository rules
-should require the `lint` status before merging.
+should require the `lint`, test, and Rust statuses before merging.
 
 The Python check queries OSV for every PyPI package/version in `uv.lock`,
 including optional extras and platform-specific resolutions. No packages are
@@ -37,8 +37,10 @@ maintenance-only notices. None is a blanket exception for future advisories.
 
 ## Repository merge enforcement
 
-After the workflow changes are merged, a repository owner should require the
-`lint` check from GitHub Actions and require branches to be up to date. The
+After the workflow changes are merged, a repository owner should require every
+job in `ci.yml` (`lint`, both `test` and `test-windows` versions, and `rust`)
+and require branches to be up to date. Update `required-checks.json` whenever a
+job or matrix version in `ci.yml` is renamed, or merges will block. The
 prepared additive rule is `required-checks.json`; it preserves the existing
 review/linear-history rules. An account with repository Administration access
 can apply it once with:

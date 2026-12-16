@@ -7,10 +7,6 @@ on:
     types: [created]
   workflow_dispatch:
 
-concurrency:
-  group: claude-review-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
-  cancel-in-progress: true
-
 # Least-privilege: PR review only needs to post comments on the PR.
 # id-token (OIDC) is omitted — claude-code-action@v1 is passed github_token
 # directly, so OIDC is unused here.
@@ -40,6 +36,11 @@ jobs:
        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
        contains(github.event.comment.body, '@claude') &&
        github.actor != 'claude[bot]')
+    # Job-level on purpose: a job skipped by the `if` above never joins this
+    # group, so comments from unauthorized users cannot cancel an active run.
+    concurrency:
+      group: claude-review-${{ github.event.pull_request.number || github.event.issue.number || github.run_id }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v7
 
