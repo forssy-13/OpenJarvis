@@ -18,6 +18,26 @@
           {
             "context": "lint",
             "integration_id": 15368
+          },
+          {
+            "context": "test",
+            "integration_id": 15368
+          },
+          {
+            "context": "test (Python 3.11)",
+            "integration_id": 15368
+          },
+          {
+            "context": "test-windows (3.12)",
+            "integration_id": 15368
+          },
+          {
+            "context": "test-windows (3.13)",
+            "integration_id": 15368
+          },
+          {
+            "context": "rust",
+            "integration_id": 15368
           }
         ],
         "strict_required_status_checks_policy": true
